@@ -1,4 +1,4 @@
-package authorsProvider
+package authorProvider
 
 import (
 	"database/sql"

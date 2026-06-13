@@ -1,7 +1,7 @@
 package authorHandler
 
 import (
-	"drolib/internal/provider/authorsProvider"
+	"drolib/internal/providers/authorProvider"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -21,10 +21,10 @@ type ConsultationDeleteGetReq struct {
 	ID int `uri:"id" binding:"required"`
 }
 type AuthorHandler struct {
-	provider *authorsProvider.AuthorProvider
+	provider *authorProvider.AuthorProvider
 }
 
-func (h *AuthorHandler) New(provider *authorsProvider.AuthorProvider) *AuthorHandler {
+func (h *AuthorHandler) New(provider *authorProvider.AuthorProvider) *AuthorHandler {
 	h.provider = provider
 	return h
 }

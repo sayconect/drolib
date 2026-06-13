@@ -1,8 +1,8 @@
 package app
 
 import (
-	authorsHandler "drolib/internal/http/handlers"
-	"drolib/internal/provider/authorsProvider"
+	"drolib/internal/http/handlers/authorHandler"
+	"drolib/internal/providers/authorProvider"
 	"log/slog"
 	"time"
 
@@ -46,8 +46,8 @@ func (a *App) Run() {
 func (a *App) AddRouters(route *gin.Engine) *gin.Engine {
 	authorsRout := route.Group("/authors")
 
-	authorProv := new(authorsProvider.AuthorProvider).New(a.db)
-	authorHand := new(authorsHandler.AuthorHandler).New(authorProv)
+	authorProv := new(authorProvider.AuthorProvider).New(a.db)
+	authorHand := new(authorHandler.AuthorHandler).New(authorProv)
 	authorsRout.POST("/", authorHand.Add)
 	authorsRout.DELETE("/:id", authorHand.Remove)
 	authorsRout.GET("/", authorHand.GetAll)
